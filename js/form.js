@@ -16,8 +16,6 @@ class contato {
 
 function Post(form) {
 
-    event.preventDefault()
-
   let data = new contato(form.elements.namedItem("nome").value,
             form.elements.namedItem("sobrenome").value, 
             form.elements.namedItem("email").value, 
@@ -38,4 +36,15 @@ function Enviar() {
         alert('Obrigado sr(a) ' + nome.value + ' os seus dados foram encaminhados com sucesso');
     }
 
+}
+
+function LGPD(event, form) {
+    event.preventDefault();
+    if (document.getElementById("termo").checked) {
+        Post(form)
+        Enviar();
+        form.reset();
+    } else {
+        alert("Aceite os termos para continuar");
+    }
 }
